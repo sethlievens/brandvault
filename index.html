@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrandVault</title>
+  <meta name="description" content="Brand asset portal — colors, fonts, files, and templates in one place.">
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>B</text></svg>">
+
+  <!-- Portal stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Preconnect for Google Fonts (loaded dynamically per-font in app.js) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+  <!-- ======================================================
+       Top navigation bar (portal chrome)
+       ====================================================== -->
+  <header style="
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  ">
+    <div style="
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    ">
+      <span style="
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 1.0625rem;
+        letter-spacing: -0.01em;
+        color: var(--color-text-primary);
+      ">BrandVault</span>
+
+      <div id="nav-user-area" style="display:flex;align-items:center;gap:var(--space-sm)">
+        <!-- Populated by auth.js -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       Main portal content
+       ====================================================== -->
+  <main class="portal-wrap" id="app">
+
+    <!-- Portal header (name, logo, tagline) -->
+    <div class="portal-header" id="portal-header">
+      <div class="loading-screen" style="min-height:100px;width:100%">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Sections container -->
+    <div class="sections-list" id="sections-list">
+      <!-- Sections rendered by app.js -->
+    </div>
+
+    <!-- Add Section button (visible in edit mode) -->
+    <button class="add-section-btn" data-action="add-section" id="add-section-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Add Section
+    </button>
+
+  </main>
+
+  <!-- Toast container (populated dynamically) -->
+  <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================
+       SortableJS (vendored)
+       ====================================================== -->
+  <script src="/vendor/sortable.min.js"></script>
+
+  <!-- ======================================================
+       App bootstrap
+       ====================================================== -->
+  <script type="module">
+    import { fetchLayout, renderSections, showToast, setLayout, getLayout } from "/js/app.js";
+    import { initAuth } from "/js/auth.js";
+
+    // Expose showToast globally for auth.js fallback
+    window.__bv_showToast = showToast;
+
+    (async () => {
+      try {
+        // 1. Render layout
+        const layout = await fetchLayout();
+        setLayout(layout);
+
+        // Update page title
+        if (layout.portalName) {
+          document.title = layout.portalName + " — BrandVault";
+        }
+
+        // Render portal header
+        renderPortalHeaderInline(layout);
+
+        // Render sections
+        renderSections(layout.sections || []);
+
+        // 2. Init auth (will init admin mode if authenticated)
+        await initAuth();
+
+      } catch (err) {
+        console.error("Portal boot failed:", err);
+        document.getElementById("portal-header").innerHTML = `
+          <div style="padding:var(--space-xl);color:var(--color-text-muted)">
+            <p>Could not load portal. Make sure the Worker is running.</p>
+            <p style="margin-top:8px;font-size:0.875rem;font-family:monospace">${escHtml(err.message)}</p>
+          </div>`;
+      }
+    })();
+
+    function renderPortalHeaderInline(layout) {
+      const wrap = document.getElementById("portal-header");
+      if (!wrap) return;
+
+      const logoHtml = layout.logoKey
+        ? `<div class="portal-logo">
+             <img src="/api/download?key=${encodeURIComponent(layout.logoKey)}"
+                  alt="${escHtml(layout.portalName)} logo">
+           </div>`
+        : "";
+
+      const taglineHtml = layout.tagline
+        ? `<p class="portal-tagline">${escHtml(layout.tagline)}</p>`
+        : "";
+
+      wrap.innerHTML = `
+        ${logoHtml}
+        <div class="portal-header-text">
+          <h1 class="portal-name">${escHtml(layout.portalName || "Brand Portal")}</h1>
+          ${taglineHtml}
+        </div>
+        <div class="portal-header-actions" id="portal-header-actions"></div>
+      `;
+    }
+
+    function escHtml(str) {
+      if (str == null) return "";
+      return String(str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+  </script>
+
+</body>
+</html>

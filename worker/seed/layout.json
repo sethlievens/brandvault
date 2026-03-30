@@ -1,0 +1,94 @@
+{
+  "portalName": "Calvary Apostolic Tabernacle",
+  "portalSlug": "calvary-of-swartz-creek",
+  "logoKey": null,
+  "tagline": "Brand assets and resources for all ministry teams",
+  "sections": [
+    {
+      "id": "sec_001",
+      "type": "colors",
+      "title": "Color Palette",
+      "order": 0,
+      "colors": [
+        {
+          "name": "Primary Blue",
+          "hex": "#1E3A5F",
+          "rgb": "30, 58, 95",
+          "usage": "Headers, buttons, primary CTAs"
+        },
+        {
+          "name": "Accent Gold",
+          "hex": "#D4A843",
+          "rgb": "212, 168, 67",
+          "usage": "Highlights, icons, accents"
+        },
+        {
+          "name": "Light Gray",
+          "hex": "#F4F4F2",
+          "rgb": "244, 244, 242",
+          "usage": "Backgrounds, section fills"
+        },
+        {
+          "name": "Dark Text",
+          "hex": "#1A1A18",
+          "rgb": "26, 26, 24",
+          "usage": "Body text, headings"
+        }
+      ]
+    },
+    {
+      "id": "sec_002",
+      "type": "fonts",
+      "title": "Typography",
+      "order": 1,
+      "fonts": [
+        {
+          "name": "Montserrat",
+          "weight": "700",
+          "usage": "Headlines and section titles",
+          "googleFontsUrl": "https://fonts.google.com/specimen/Montserrat",
+          "sampleText": "The Quick Brown Fox Jumps Over The Lazy Dog"
+        },
+        {
+          "name": "Open Sans",
+          "weight": "400",
+          "usage": "Body text and descriptions",
+          "googleFontsUrl": "https://fonts.google.com/specimen/Open+Sans",
+          "sampleText": "The quick brown fox jumps over the lazy dog. 0123456789"
+        }
+      ]
+    },
+    {
+      "id": "sec_003",
+      "type": "files",
+      "title": "Logos",
+      "order": 2,
+      "r2Prefix": "files/logos/"
+    },
+    {
+      "id": "sec_004",
+      "type": "files",
+      "title": "Social Media Assets",
+      "order": 3,
+      "r2Prefix": "files/social/"
+    },
+    {
+      "id": "sec_005",
+      "type": "links",
+      "title": "Canva Templates",
+      "order": 4,
+      "links": [
+        {
+          "label": "Sunday Bulletin Template",
+          "url": "https://www.canva.com/design/example",
+          "description": "Editable weekly bulletin layout"
+        },
+        {
+          "label": "Social Media Post Template",
+          "url": "https://www.canva.com/design/example2",
+          "description": "Instagram/Facebook announcement post"
+        }
+      ]
+    }
+  ]
+}
